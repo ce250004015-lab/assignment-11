@@ -1,0 +1,24 @@
+#include <iostream>
+using namespace std;
+int main() {
+    int size = 100 ;
+    float *sales =new float[size];
+    for(int i=0 ;i<size ; i++){
+        sales[i]=i ;
+        }
+        cout<<"initial size ::"<<size<<endl;
+   
+    int newsize = 200 ;
+    float *newsales = new float[newsize];
+   
+    for(int i=0 ; i<size ; i++){
+        newsales[i]=sales[i];
+    }
+    for(int i=size ; i<newsize ; i++){
+        newsales[i]=0.0 ;
+    }
+    cout<<"resized sucessfully to 200 element"<<endl;
+    cout<<"new size ::"<<newsize;
+   
+    return 0;
+}

@@ -1,0 +1,36 @@
+#include <iostream>
+#include <cstring>  // For using functions like strlen and strstr
+
+int main() {
+    // Input the main string
+    char str[100];  // We'll limit the input to 99 characters (plus null terminator)
+    std::cout << "Enter a string (max 99 characters): ";
+    std::cin.getline(str, 100);  // Read the input string including spaces
+
+    // Input the sequence of 3 characters to search for
+    char search[4];  // 3 characters + null terminator
+    std::cout << "Enter a sequence of 3 characters to search for: ";
+    std::cin >> search;  // Read the 3-character sequence
+
+    // Ensure the input sequence is exactly 3 characters
+    if (strlen(search) != 3) {
+        std::cout << "Error: The sequence must contain exactly 3 characters." << std::endl;
+        return 1;  // Exit if the sequence is not exactly 3 characters
+    }
+
+    // Search for the sequence within the string
+    char* found = strstr(str, search);  // strstr returns a pointer to the first occurrence
+
+    // Output the result of the search
+    if (found != nullptr) {
+        std::cout << "Sequence found at position: " << (found - str) << std::endl;
+    } else {
+        std::cout << "Sequence not found." << std::endl;
+    }
+
+    return 0;
+}
+
+
+	
+
